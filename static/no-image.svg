@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="250" viewBox="0 0 250 250">
+  <rect width="250" height="250" fill="#f0f0f0" />
+  <rect x="15" y="30" width="220" height="170" rx="18" ry="18" fill="#e0e0e0" />
+  <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#999" font-family="Segoe UI, Arial, sans-serif" font-size="18">No Image</text>
+  <text x="50%" y="68%" dominant-baseline="middle" text-anchor="middle" fill="#bbb" font-family="Segoe UI, Arial, sans-serif" font-size="14">available</text>
+</svg>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Orders - EShop</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="/products" class="logo">🛍️ EShop</a>
+            <ul>
+                <li><a href="/products">Products</a></li>
+                <li><a href="/cart">🛒 Cart</a></li>
+                <li><a href="/orders">📦 My Orders</a></li>
+                <li class="user-menu">
+                    <a href="/profile">👤 Profile</a>
+                    <a href="/logout" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); padding: 0.6rem 1.2rem; border-radius: 20px; font-weight: 700;">Logout</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 900px;">
+        <h1 style="margin: 2rem 0;">📦 My Orders</h1>
+        
+        {% if orders %}
+        <div class="orders-grid">
+            {% for order in orders %}
+            <div class="order-card">
+                <div class="order-header">
+                    <div>
+                        <div class="order-id">Order #{{ order.order_id }}</div>
+                        <div style="font-size: 0.85rem; color: #999; margin-top: 0.3rem;">📅 {{ order.created_at if order.created_at else 'Recently' }}</div>
+                    </div>
+                    {% if order.status == 'Cancelled' %}
+                    <div class="order-status" style="color: #d32f2f; background-color: #ffebee; padding: 0.4rem 0.8rem; border-radius: 4px;">
+                        ❌ Cancelled
+                    </div>
+                    {% else %}
+                    <div class="order-status" style="color: #388e3c; background-color: #e8f5e9; padding: 0.4rem 0.8rem; border-radius: 4px;">
+                        ✓ {{ order.status }}
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="order-items">
+                    <div style="font-weight: 700; margin-bottom: 0.8rem; font-size: 0.95rem;">📦 Items:</div>
+                    {% for item in order.order_items %}
+                    <div class="order-item" style="margin-bottom: 0.6rem; display: flex; align-items: center; gap: 1rem;">
+                        <img src="{{ item.image_url }}" alt="{{ item.name }}" style="width: 90px; height: 70px; object-fit: cover; border-radius: 10px;" onerror="this.src='/static/no-image.svg';">
+                        <div>
+                            <div>{{ item.name }}</div>
+                            <div style="color: #667eea; font-weight: 700;">Quantity: {{ item.quantity }} × ₹{{ "%.2f"|format(item.price) }} = ₹{{ "%.2f"|format(item.item_total) }}</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div style="margin-top: 1.2rem; padding-top: 1.2rem; border-top: 2px solid #f0f0f0; display: flex; justify-content: space-between; align-items: center;">
+                    <div style="font-weight: 900; color: #667eea; font-size: 1.2rem;">
+                        {% if order.total_amount %}
+                        💰 ₹{{ "%.2f"|format(order.total_amount) }}
+                        {% else %}
+                        💰 ₹0.00
+                        {% endif %}
+                    </div>
+                    {% if order.status == 'Confirmed' %}
+                    <a href="/cancel_order/{{ order.order_id }}" class="btn btn-danger" style="margin: 0;" onclick="return confirm('Are you sure you want to cancel this order? Items will be restored to your cart.');">Cancel Order</a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="alert alert-warning">📭 You haven't placed any orders yet. <a href="/products" style="color: #856404; font-weight: 700; text-decoration: none;">Start shopping →</a></div>
+        {% endif %}
+    </div>
+
+    <footer>
+        <p>© 2026 EShop - Your Premium Online Store</p>
+        <p>Free Shipping on Orders Above ₹500 | 24/7 Customer Support</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile - EShop</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="/products" class="logo">🛍️ EShop</a>
+            <ul>
+                <li><a href="/products">Products</a></li>
+                <li><a href="/cart">🛒 Cart</a></li>
+                <li><a href="/orders">📦 My Orders</a></li>
+                <li class="user-menu">
+                    <a href="/profile">👤 Profile</a>
+                    <a href="/logout" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); padding: 0.6rem 1.2rem; border-radius: 20px; font-weight: 700;">Logout</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 600px;">
+        <h1 style="margin: 2rem 0;">👤 My Profile</h1>
+        
+        <div style="background: white; padding: 2.5rem; border-radius: 15px; box-shadow: 0 5px 30px rgba(0,0,0,0.1); border: 1px solid #f0f0f0;">
+            <div style="margin-bottom: 1.8rem; padding-bottom: 1.2rem; border-bottom: 2px solid #f0f0f0;">
+                <div style="font-size: 0.9rem; color: #999; margin-bottom: 0.5rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Full Name</div>
+                <div style="font-size: 1.4rem; font-weight: 700; color: #333;">{{ user[1] }}</div>
+            </div>
+
+            <div style="margin-bottom: 1.8rem; padding-bottom: 1.2rem; border-bottom: 2px solid #f0f0f0;">
+                <div style="font-size: 0.9rem; color: #999; margin-bottom: 0.5rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Email Address</div>
+                <div style="font-size: 1.1rem; font-weight: 600; color: #667eea;">{{ user[2] }}</div>
+            </div>
+
+            <div style="margin-bottom: 2.5rem;">
+                <div style="font-size: 0.9rem; color: #999; margin-bottom: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Account Status</div>
+                <div style="display: inline-block; background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%); color: #155724; padding: 0.7rem 1.5rem; border-radius: 20px; font-weight: 700; letter-spacing: 0.5px;">✓ Active & Verified</div>
+            </div>
+
+            <div style="display: flex; gap: 1rem;">
+                <a href="/products" class="btn btn-primary" style="flex: 1; text-align: center;">🛍️ Continue Shopping</a>
+                <a href="/orders" class="btn btn-secondary" style="flex: 1; text-align: center;">📦 View Orders</a>
+            </div>
+        </div>
+
+        <div style="margin-top: 2.5rem; text-align: center;">
+            <a href="/logout" class="btn btn-danger" style="padding: 0.8rem 2rem;">🚪 Logout</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 EShop - Your Premium Online Store</p>
+        <p>Free Shipping on Orders Above ₹500 | 24/7 Customer Support</p>
+    </footer>
+</body>
+</html>

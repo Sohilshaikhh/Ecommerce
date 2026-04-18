@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Cart - EShop</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="/products" class="logo">🛍️ EShop</a>
+            <ul>
+                <li><a href="/products">Products</a></li>
+                <li><a href="/cart">🛒 Cart</a></li>
+                <li><a href="/orders">📦 My Orders</a></li>
+                <li class="user-menu">
+                    <a href="/profile">👤 Profile</a>
+                    <a href="/logout" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); padding: 0.6rem 1.2rem; border-radius: 20px; font-weight: 700;">Logout</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container cart-container">
+        <h1>🛒 Shopping Cart</h1>
+        
+        {% if items %}
+        <div class="orders-grid">
+            {% set total = 0 %}
+            {% for item in items %}
+            <div class="cart-item">
+                <img src="{{ item.image_url }}" alt="{{ item.name }}" style="width: 120px; height: 90px; object-fit: cover; border-radius: 12px; margin-right: 1rem;" onerror="this.src='/static/no-image.svg';">
+                <div class="item-details">
+                    <div class="item-name">{{ item.name }}</div>
+                    <div style="font-size: 0.9rem; color: #666; margin-bottom: 0.5rem;">
+                        ₹{{ "%.2f"|format(item.price) }} × {{ item.quantity }} = <strong style="color: #667eea;">₹{{ "%.2f"|format(item.price * item.quantity) }}</strong>
+                    </div>
+                </div>
+                <a href="/remove_from_cart/{{ item.cart_id }}" class="btn btn-danger">Remove ×</a>
+            </div>
+            {% set total = total + (item.price * item.quantity) %}
+            {% endfor %}
+        </div>
+
+        <div class="cart-summary">
+            <div class="summary-row">
+                <span>📦 Subtotal:</span>
+                <span>₹{{ "%.2f"|format(total) }}</span>
+            </div>
+            <div class="summary-row">
+                <span>🚚 Shipping:</span>
+                <span>₹50.00</span>
+            </div>
+            <div class="summary-row">
+                <span>💰 Tax (10%):</span>
+                <span>₹{{ "%.2f"|format(total * 0.1) }}</span>
+            </div>
+            <div class="summary-row summary-total">
+                <span>💳 Total Amount:</span>
+                <span>₹{{ "%.2f"|format(total + 50 + (total * 0.1)) }}</span>
+            </div>
+            <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                <a href="/products" class="btn btn-secondary" style="flex: 1; text-align: center;">← Continue Shopping</a>
+                <a href="/place_order" class="btn btn-primary" style="flex: 1; text-align: center;">✓ Place Order</a>
+            </div>
+        </div>
+        {% else %}
+        <div class="alert alert-warning">📭 Your cart is empty. <a href="/products" style="color: #856404; font-weight: 700; text-decoration: none;">Start shopping →</a></div>
+        {% endif %}
+    </div>
+
+    <footer>
+        <p>© 2026 EShop - Your Premium Online Store</p>
+        <p>Free Shipping on Orders Above ₹500 | 24/7 Customer Support</p>
+    </footer>
+</body>
+</html>
